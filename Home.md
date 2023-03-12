@@ -1,1 +1,20 @@
-Welcome to the SuuCat wiki!
+# Welcome to the SuuCat wiki!
+
+You'll find here all the information you need to know about the SuuCat project.
+
+This project is a collection of microservices that provide a set of functionalities 
+for managing online IQ tests.     
+Each microservice is implemented as a separate .NET 7 application, 
+and communicates with the others using message queues.    
+
+The project is built using .NET 7, and uses a several databases like PostgreSQL, MongoDB for data storage.
+
+***
+
+ [Getting Started](GettingStarted.md)
+
+***
+
+## Contributing
+Contributions are welcome! If you find a bug or have an idea for a new feature, please open an issue or submit a pull request.
+ 
