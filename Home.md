@@ -8,12 +8,13 @@ Each microservice is implemented as a separate .NET 7 application,
 and communicates with the others using message queues.    
 
 The project is built using .NET 7, and uses a several databases like PostgreSQL, MongoDB for data storage.
+ 
 
-***
+ [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)  
 
- [Getting Started](GettingStarted.md)
+ [Health Check](https://github.com/ebubekirdinc/SuuCat/wiki/HealthCheck)
 
-***
+ 
 
 ## Contributing
 Contributions are welcome! If you find a bug or have an idea for a new feature, please open an issue or submit a pull request.

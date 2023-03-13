@@ -116,14 +116,21 @@ docker ps
 7. Debug each project with Rider or Visual Studio.  
 Then you can see the swagger pages of the microservices.
   
-* **Identity** Microservice [https://localhost:5001/swagger/index.html](https://localhost:5001/swagger/index.html)
-* **Assessment** Microservice [https://localhost:5002/swagger/index.html](https://localhost:5002/swagger/index.html)
-* **Account** Microservice [https://localhost:5004/swagger/index.html](https://localhost:5004/swagger/index.html)
-* **Subscription** Microservice [https://localhost:5006/swagger/index.html](https://localhost:5006/swagger/index.html)
-* **Payment** Microservice [https://localhost:5008/swagger/index.html](https://localhost:5008/swagger/index.html)
-* **Discount** Microservice [https://localhost:5010/swagger/index.html](https://localhost:5010/swagger/index.html)
-* **Notification** Microservice [https://localhost:5012/swagger/index.html](https://localhost:5012/swagger/index.html)
-* **Order** Microservice [https://localhost:5014/swagger/index.html](https://localhost:5014/swagger/index.html)    
+> **Identity** Microservice [https://localhost:5001/swagger/index.html](https://localhost:5001/swagger/index.html)  
+
+> **Assessment** Microservice [https://localhost:5002/swagger/index.html](https://localhost:5002/swagger/index.html) 
+ 
+> **Account** Microservice [https://localhost:5004/swagger/index.html](https://localhost:5004/swagger/index.html)  
+
+> **Subscription** Microservice [https://localhost:5006/swagger/index.html](https://localhost:5006/swagger/index.html)  
+
+> **Payment** Microservice [https://localhost:5008/swagger/index.html](https://localhost:5008/swagger/index.html)  
+
+> **Discount** Microservice [https://localhost:5010/swagger/index.html](https://localhost:5010/swagger/index.html)  
+
+> **Notification** Microservice [https://localhost:5012/swagger/index.html](https://localhost:5012/swagger/index.html)  
+
+> **Order** Microservice [https://localhost:5014/swagger/index.html](https://localhost:5014/swagger/index.html)     
   
 
 * Use the following url to see the health status of each microservice  
@@ -141,22 +148,22 @@ If you see the following screen, it means that ElasticSearch is up and running.
 ![elastic_up](images/elastic_up.png)  
 
 * Use the following url to see the logs of each microservice on **Kibana**.   
- [http://localhost:5601/app/home#/](http://localhost:5601/app/home#/)   
+> [http://localhost:5601/app/home#/](http://localhost:5601/app/home#/)   
+
 Use default credentials to login to Kibana.  
-```console
-user: elastic
-password: changeme
-```
+
+> user: elastic  
+> password: changeme
+
 Then click on **Discover** button to see the logs of each microservice.
 
 ![kibana_up](images/kibana_up.png)
 
 * Also check the following url to see the **RabbitMq** management page.   
- [http://localhost:15672/](http://localhost:15672/)  
+> [http://localhost:15672/](http://localhost:15672/)  
 
 With the following credentials you can login to RabbitMq.:
-```console
-user: user
-password: password
-```
+> user: user  
+> password: password
+
 ![rabbit_up](images/rabbit_up.png)
