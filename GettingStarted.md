@@ -1,3 +1,5 @@
+## Getting Started
+
 To get started with this project, you will need to have .NET 7 and Databases installed on your local machine.   
 Once you have those installed, follow these steps:  
 
