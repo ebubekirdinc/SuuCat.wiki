@@ -96,3 +96,23 @@ In conclusion, this section of the state machine deals with whether the payment 
 If the payment is successful, the purchase will be fulfilled, and the saga will be over.   
 If the payment is declined, the order is declined, the saga enters the **PaymentFailed** state,   
 and a rollback message is sent to cancel the stock reservation.
+
+---
+
+We can use diagrams to make the subject more understandable. Here you can see the state diagram for the happy path of the   
+order state machine, if everything goes right.   
+This happy path describes the successful flow of the order state machine, where the order is created, stock is reserved,  
+payment is completed, and the order is completed successfully.
+
+![orderStateMachineHappyPathDiagram](images/orderStateMachineHappyPathDiagram.png)
+
+Below you can see a diagram when stock reservation fails during the order process. Overall, this state machine ensures that   
+the stock is properly reserved, and if it fails, the order process is rolled back and the appropriate events are published.
+
+![orderStateMachineStockReservationFailedDiagram](images/orderStateMachineStockReservationFailedDiagram.png)
+
+And finally, here you can see a diagram when payment fails during the order process. The **PaymentFailed** state is reached when the   
+payment processor returns a failed response to the system. When this happens, the system publishes an **OrderFailedEvent**, and   
+responds to ensure that the state of the order and stock reservations are properly handled.
+
+![orderStateMachinePaymentFailedDiagram](images/orderStateMachinePaymentFailedDiagram.png)

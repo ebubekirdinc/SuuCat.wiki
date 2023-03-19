@@ -1,6 +1,4 @@
-﻿## Health Check
-
-Health checks are an essential aspect of microservices architecture.   
+﻿Health checks are an essential aspect of microservices architecture.   
 A health check is a procedure that helps to determine if a microservice is functioning correctly or not.   
 It involves checking various aspects of the microservice, such as the network connectivity, dependencies,   
 and resources that the microservice uses.   
