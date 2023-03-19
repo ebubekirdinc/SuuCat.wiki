@@ -7,7 +7,7 @@ all nodes will show the modifications.
 
 In microservices architecture, each microservice manages its own data store, which can lead to inconsistencies   
 between different microservices' views of the same data. To address this issue, microservices often use   
-eventual consistency to ensure that all microser~~~~vices eventually reflect the same data.
+eventual consistency to ensure that all microservices eventually reflect the same data.
 
 In real-world applications, eventual consistency is achieved using methods like message passing,   
 and versioning. For instance, a microservice might broadcast a message to all other microservices informing them   

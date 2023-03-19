@@ -61,6 +61,12 @@ But in order to see the health status of all microservices at once, we have impl
 
 ![health_check_project](images/health_check_project.png)
 
+**endpoints.MapHealthChecksUI();** is added to the **Startup.cs** file of the **HealthCheck** project.  
+![healthCheckStartUp](images/healthCheckStartUp.png)
+
+And appsettings.json file:  
+![healthCheckAppsettings](images/healthCheckAppsettings.png)
+
 Use the following URL to access the health check page of all microservices:
 
 > **https://localhost:5100/healthchecks-ui#/healthchecks**
@@ -76,4 +82,4 @@ If you click on the **Expand All** button, you can see the details of the health
 If any microservice is unhealthy, we can click on it to see the details of the problem. 
 Like you can see in the following image, the **Assessment** microservice is unhealthy because it is not running.
 
-![unhealthy_example~~~~](images/unhealthy_example.png)
+![unhealthy_example](images/unhealthy_example.png)
