@@ -19,10 +19,10 @@ In **orchestration-based saga** orchestration, a centralized orchestrator servic
 and each service is notified by the orchestrator when it is time to execute its portion of the saga.
 
 In a distributed system, complex transactions can be managed by saga orchestration,   
-which makes sure that even if some local transactions fail, the system is left in a consistent state and   
+ensuring that even if some local transactions fail, the system is left in a consistent state and   
 that all local transactions are completed properly.
 
-In SuuCat, Saga Orchestration has implemented using **RabbitMq** and **MassTransit**.  
+In SuuCat, Saga Orchestration has been implemented using **RabbitMq** and **MassTransit**.  
 **OrderStateMachine** is the state machine(centralized orchestrator) that controls the sequence of events in SuuCat.
 
 In the below code, you can see the Commands, Events, and States of the **OrderStateMachine**.
@@ -65,7 +65,7 @@ Now let's go to the second part of the **OrderStateMachine**.
 
 ![orderStateMachineOrderCreated](images/orderStateMachineOrderCreated.png)  
 
-In this part we can see the next two states of the state machine after the **OrderCreated** state,   
+In this part, we can see the next two states of the state machine after the **OrderCreated** state,   
 based on whether the stock reservation for the order **succeeds** or **fails**.   
 If the stock reservation succeeds, a **CompletePaymentMessage** is sent to the payment service to complete the payment for the order,   
 and the state machine transitions to the **StockReserved** state.   
@@ -106,12 +106,12 @@ payment is completed, and the order is completed successfully.
 
 ![orderStateMachineHappyPathDiagram](images/orderStateMachineHappyPathDiagram.png)
 
-Below you can see a diagram when stock reservation fails during the order process. Overall, this state machine ensures that   
+Below you can see a diagram of when stock reservation fails during the order process. Overall, this state machine ensures that   
 the stock is properly reserved, and if it fails, the order process is rolled back and the appropriate events are published.
 
 ![orderStateMachineStockReservationFailedDiagram](images/orderStateMachineStockReservationFailedDiagram.png)
 
-And finally, here you can see a diagram when payment fails during the order process. The **PaymentFailed** state is reached when the   
+And finally, here you can see a diagram of when the payment fails during the order process. The **PaymentFailed** state is reached when the   
 payment processor returns a failed response to the system. When this happens, the system publishes an **OrderFailedEvent**, and   
 responds to ensure that the state of the order and stock reservations are properly handled.
 
