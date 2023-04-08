@@ -116,3 +116,8 @@ payment processor returns a failed response to the system. When this happens, th
 responds to ensure that the state of the order and stock reservations are properly handled.
 
 ![orderStateMachinePaymentFailedDiagram](images/orderStateMachinePaymentFailedDiagram.png)
+
+
+### References
+
+[Masstransit Saga](https://masstransit.io/documentation/patterns/saga)

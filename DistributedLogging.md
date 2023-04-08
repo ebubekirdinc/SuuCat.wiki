@@ -98,3 +98,9 @@ service is responsible for the problem. This is particularly helpful in highly d
 systems may produce logs.
 
 ![correlationId](images/correlationId.png)
+
+### References
+
+[ElasticSearch](https://www.elastic.co/guide/index.html)  
+[Kibana](https://www.elastic.co/guide/en/kibana/8.6/index.html)  
+[SeriLog](https://github.com/serilog/serilog/wiki/Configuration-Basics)

@@ -41,3 +41,7 @@ The **UserCreatedEventConsumer** listens for this event and updates the local da
 However, it may take some time for the event to propagate to all microservices and for the database to be updated.   
 During this time, inconsistencies may exist, but they will eventually be resolved as all microservices   
 eventually update their local databases.
+
+### References
+
+[RabbitMQ](https://www.rabbitmq.com/documentation.html)

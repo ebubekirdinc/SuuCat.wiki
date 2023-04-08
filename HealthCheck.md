@@ -81,3 +81,7 @@ If any microservice is unhealthy, we can click on it to see the details of the p
 Like you can see in the following image, the **Assessment** microservice is unhealthy because it is not running.
 
 ![unhealthy_example](images/unhealthy_example.png)
+
+### References
+
+[Health Monitoring](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/monitor-app-health)
