@@ -22,7 +22,8 @@ By identifying problems with the microservices rapidly, health checks can help s
 it takes to fix problems. As a result of the development teams' ability to identify problems in real time,  
 downtime can be avoided and the effect on users is minimized.
 ---
-Health checking can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)
+Health checking can be installed using the following Docker files. More information about the installation is here:  
+[Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)  
 ![health_check_docker.png](images/health_check_docker.png)  
 *https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
    
