@@ -28,7 +28,7 @@ Health checking can be installed using the following Docker files. More informat
 *https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
    
 
-![health_check_docker_override.png](images/health_check_docker_%20override.png)  
+![health_check_docker_override.png](images/health_check_docker_override.png)  
 *https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
 .  
 Note that, as can be seen under the environment section, each microservices must be set separately.
