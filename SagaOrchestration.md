@@ -27,7 +27,8 @@ In SuuCat, Saga Orchestration has been implemented using **RabbitMq** and **Mass
 
 In the below code, you can see the Commands, Events, and States of the **OrderStateMachine**.
 
-![orderStateMachineProps](images/orderStateMachineProps.png)
+![orderStateMachineProps](images/orderStateMachineProps.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs* 
 
 Below, you can see, **OrderStateMachine** receives a **CreateOrderMessage**, sets the initial state of the saga,   
 publishes an **OrderCreatedEvent** to notify other services, and transitions to the **OrderCreated** state.   
@@ -35,11 +36,13 @@ publishes an **OrderCreatedEvent** to notify other services, and transitions to 
 the interactions between services.  
 
 ![orderStateMachineInitially](images/orderStateMachineInitially.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 The **Initially** method is used to define the initial state of the state machine.   
 In this case, the **CreateOrderMessage** is the initial trigger for the state machine, which is sent from the **Order Microservice**.  
 
 ![orderMicroserviceCreateOrderCommand](images/orderMicroserviceCreateOrderCommand.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Order/src/Application/Order/Commands/CreateOrder/CreateOrderCommandHandler.cs*
 
 The **When** method is used to specify the event that triggers the transition from the current state to the next state.   
 In this case, the **CreateOrderMessage** triggers the transition.
@@ -55,7 +58,8 @@ the necessary actions regarding the order are made. Below you can see a section 
 In order not to prolong it any further, we will try to focus on the **OrderStateMachine** without going into the details of   
 consumer classes in this article.
 
-![orderCreatedEventConsumer](images/orderCreatedEventConsumer.png)
+![orderCreatedEventConsumer](images/orderCreatedEventConsumer.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Subscription/src/Infrastructure/Consumers/Events/OrderCreatedEventConsumer.cs*
 
 After that **TransitionTo** is used to transition the state machine to the **OrderCreated** state after the **OrderCreatedEvent**  
 has been published.
@@ -64,6 +68,7 @@ has been published.
 Now let's go to the second part of the **OrderStateMachine**.  
 
 ![orderStateMachineOrderCreated](images/orderStateMachineOrderCreated.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 In this part, we can see the next two states of the state machine after the **OrderCreated** state,   
 based on whether the stock reservation for the order **succeeds** or **fails**.   
@@ -75,7 +80,8 @@ and the state machine transitions to the **StockReservationFailed** state.
 ---
 Now let's go to the last part in **OrderStateMachine**.  
 
-![orderStateMachineFinal](images/orderStateMachineFinal.png)
+![orderStateMachineFinal](images/orderStateMachineFinal.png)  
+*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 This state machine's last section explains how the saga will behave after the stock has been effectively reserved and   
 the payment has either been **successful** or **unsuccessful**.   
@@ -104,18 +110,21 @@ order state machine, if everything goes right.
 This happy path describes the successful flow of the order state machine, where the order is created, stock is reserved,  
 payment is completed, and the order is completed successfully.
 
-![orderStateMachineHappyPathDiagram](images/orderStateMachineHappyPathDiagram.png)
+![orderStateMachineHappyPathDiagram](images/orderStateMachineHappyPathDiagram.png)  
+*OrderStateMachine Happy Path Diagram*
 
 Below you can see a diagram of when stock reservation fails during the order process. Overall, this state machine ensures that   
 the stock is properly reserved, and if it fails, the order process is rolled back and the appropriate events are published.
 
-![orderStateMachineStockReservationFailedDiagram](images/orderStateMachineStockReservationFailedDiagram.png)
+![orderStateMachineStockReservationFailedDiagram](images/orderStateMachineStockReservationFailedDiagram.png)  
+*OrderStateMachine StockReservation Failed Diagram*
 
 And finally, here you can see a diagram of when the payment fails during the order process. The **PaymentFailed** state is reached when the   
 payment processor returns a failed response to the system. When this happens, the system publishes an **OrderFailedEvent**, and   
 responds to ensure that the state of the order and stock reservations are properly handled.
 
-![orderStateMachinePaymentFailedDiagram](images/orderStateMachinePaymentFailedDiagram.png)
+![orderStateMachinePaymentFailedDiagram](images/orderStateMachinePaymentFailedDiagram.png)  
+*OrderStateMachine Payment Failed Diagram*
 
 
 ### References

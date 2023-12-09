@@ -15,7 +15,7 @@ Development is still in progress.
 
  [Saga Orchestration with MassTransit and RabbitMq](https://github.com/ebubekirdinc/SuuCat/wiki/SagaOrchestration)
 
- [Eventual Consistency with RabbitMq](https://github.com/ebubekirdinc/SuuCat/wiki/EventualConsistency)
+ [Eventual Consistency with Integration Events using RabbitMq](https://github.com/ebubekirdinc/SuuCat/wiki/EventualConsistency)
 
  [API Gateway with Ocelot](https://github.com/ebubekirdinc/SuuCat/wiki/ApiGateway)
 
